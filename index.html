@@ -192,6 +192,39 @@
 .mm-tiles .mm-stats.three { margin-top: auto; }
 .mm-big.three.snug { font-size: clamp(16px, 1.45cqi, 22px); }
 
+/* FP&A */
+.mm { --fpa-actual: rgba(255,255,255,.62); }
+.mm-fpa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.mm-fpa-grid > .mm-card.wide { grid-column: 1 / -1; }
+.mm-fpa-grid .mm-note { min-height: 0; }
+.mm-chart { position: relative; margin-top: auto; min-height: 120px; }
+.mm-legend + .mm-chart { margin-top: 0; }
+.mm-chart svg { display: block; overflow: visible; touch-action: pan-y; }
+.mm-chart .ax text { font-family: var(--mono); font-size: 10.5px; fill: var(--label); }
+.mm-chart .ax line.gl { stroke: var(--line-soft); }
+.mm-chart .base { stroke: var(--line); }
+.mm-chart text.lbl { font-family: var(--sans); font-size: 11.5px; fill: var(--body); }
+.mm-chart text.val { font-family: var(--mono); font-size: 11px; fill: var(--text); }
+.mm-chart text.ref { font-family: var(--sans); font-size: 11px; fill: var(--body); paint-order: stroke; stroke: #222D37; stroke-width: 4px; stroke-linejoin: round; }
+.mm-chart text.tag { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; fill: var(--mint); }
+.mm-chart text.inside { font-family: var(--mono); font-size: 11px; fill: var(--ink-deep); }
+.mm-legend { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 11.5px; color: var(--body); }
+.mm-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+.mm-legend i.ln { width: 16px; height: 2px; border-radius: 1px; vertical-align: 3px; }
+.mm-legend i.dash { width: 16px; height: 0; border-top: 2px dashed; border-radius: 0; background: none; vertical-align: 3px; }
+.mm-tip { position: absolute; z-index: 5; top: 0; left: 0; min-width: 150px; padding: 8px 10px; background: var(--ink-deep); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 22px rgba(0,0,0,.4); font-size: 12px; line-height: 1.45; color: var(--body); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; }
+.mm-tip-title { margin-bottom: 4px; font-weight: 500; color: var(--text); }
+.mm-tip-row { display: flex; align-items: center; gap: 6px; }
+.mm-tip-row span { flex: 1; }
+.mm-tip-row b { margin-left: 14px; font-family: var(--mono); font-weight: 500; color: var(--text); }
+.mm-tip-row i { width: 8px; height: 8px; border-radius: 2px; }
+.mm-note b { font-weight: 500; color: var(--text); }
+.mm-note b.fc { color: var(--mint); }
+.mm-waiting { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 0; }
+.mm-waiting > div { padding-top: 12px; border-top: 1px solid var(--line); }
+.mm-waiting dt { font-size: 13px; font-weight: 500; color: var(--text); }
+.mm-waiting dd { margin: 4px 0 0; font-size: 12.5px; font-weight: 300; line-height: 1.5; color: var(--body); }
+@container (max-width: 1180px) { .mm-fpa-grid { grid-template-columns: minmax(0, 1fr); } }
 @container (max-width: 1180px) { .mm-lower { grid-template-columns: minmax(0, 1fr); } .mm .mm-note { min-height: 0; } }
 @container (max-width: 1040px) { .mm-tiles, .mm-outlets { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mm-big { font-size: 32px; } .mm-big.five { font-size: 21px; } .mm-big.three { font-size: 24px; } .mm-big.three.snug { font-size: 24px; } .mm-big.four { font-size: 18px; } }
 @container (max-width: 960px) { .mm-trees { display: none; } .mm-top { grid-template-columns: minmax(0, 1fr) auto; } .mm-tabs { grid-column: 1 / -1; grid-row: 2; } }
@@ -213,6 +246,7 @@
       <button type="button" class="mm-tab" id="tab-retail" role="tab" data-panel="panel-retail" aria-controls="panel-retail" aria-selected="false">Retail</button>
       <button type="button" class="mm-tab" id="tab-lodging" role="tab" data-panel="panel-lodging" aria-controls="panel-lodging" aria-selected="false">Lodging</button>
       <button type="button" class="mm-tab" id="tab-golf" role="tab" data-panel="panel-golf" aria-controls="panel-golf" aria-selected="false">Golf</button>
+      <button type="button" class="mm-tab" id="tab-fpa" role="tab" data-panel="panel-fpa" aria-controls="panel-fpa" aria-selected="false">FP&amp;A</button>
     </div>
     <div class="mm-pills">
       <span class="mm-pill plain">Donnelly, Idaho</span>
@@ -911,6 +945,171 @@
     </section>
 
     <p class="mm-small">All figures are illustrative sample data, not Tamarack results. The May 1 to October 15 season, the average round of about $120 and the maximum of 300 rounds a day are planning figures. The rest is assumed: demand climbing from about 37% of the maximum in May to about 75% in midsummer, with Saturdays and holiday weekends busiest; rates that run lower in May and October and higher on weekends; club rentals on about 6% of rounds at $55; two to ten lessons a day at $90; and all course, labor and cart costs.</p>
+  </div>
+
+  <div class="mm-panel" id="panel-fpa" role="tabpanel" aria-labelledby="tab-fpa" hidden>
+    <header class="mm-hero">
+      <h1 class="mm-title">Tamarack <span>FP&amp;A</span></h1>
+      <p class="mm-lede">Revenue is skier visits times revenue per visit. Through <span data-draw="lastactual" data-source="conditions" data-fmt="%B %-d">—</span>, <b data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="visits" data-fmt="int">—</b> visits at <b data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="rpv" data-fmt="price">—</b> each brought in <b data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="revenue" data-fmt="money">—</b>. The season is forecast at <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="visits" data-fmt="int">—</b> visits at <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="rpv" data-fmt="price">—</b>, or <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="revenue" data-fmt="money">—</b>. Season EBITDA is forecast at <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="ebitda" data-fmt="money">—</b>, a margin of <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="margin" data-fmt="pct1">—</b>.</p>
+    </header>
+
+    <section class="mm-tiles" id="fpa-kpis" aria-label="Key FP&amp;A metrics, actual to date with forecasts">
+      <article class="mm-tile">
+        <div><h2 class="mm-tile-title">Skier visits</h2><div class="mm-place">Actual to date · 2,820 a day capacity</div></div>
+        <div class="mm-stats three">
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="visits" data-fmt="int">—</div><div class="mm-lab">Visits</div></div>
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="per_day" data-fmt="int">—</div><div class="mm-lab">Per day</div></div>
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="capacity" data-fmt="pct">—</div><div class="mm-lab">Of capacity</div></div>
+        </div>
+        <div class="mm-foot">
+          <div><div class="mm-k">Through Dec 31</div><div class="mm-v num fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=month" data-field="visits" data-fmt="int">—</div></div>
+          <div><div class="mm-k">Season</div><div class="mm-v num fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="visits" data-fmt="int">—</div></div>
+        </div>
+      </article>
+      <article class="mm-tile">
+        <div><h2 class="mm-tile-title">Lift yield (ETP)</h2><div class="mm-place">Lift revenue per skier visit</div></div>
+        <div class="mm-stats three">
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="etp" data-fmt="price">—</div><div class="mm-lab">ETP</div></div>
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="lift_rev" data-fmt="short">—</div><div class="mm-lab">Lift revenue</div></div>
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="pass_share" data-fmt="pct">—</div><div class="mm-lab">Pass &amp; Ikon</div></div>
+        </div>
+        <div class="mm-foot">
+          <div><div class="mm-k">Through Dec 31</div><div class="mm-v num fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=month" data-field="etp" data-fmt="price">—</div></div>
+          <div><div class="mm-k">Season</div><div class="mm-v num fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="etp" data-fmt="price">—</div></div>
+        </div>
+      </article>
+      <article class="mm-tile">
+        <div><h2 class="mm-tile-title">All-in revenue per visit</h2><div class="mm-place">Every department per skier visit</div></div>
+        <div class="mm-stats three">
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="rpv" data-fmt="price">—</div><div class="mm-lab">Per visit</div></div>
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="nonlift" data-fmt="price">—</div><div class="mm-lab">Beyond the lift</div></div>
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="labor_pv" data-fmt="price">—</div><div class="mm-lab">Labor per visit</div></div>
+        </div>
+        <div class="mm-foot">
+          <div><div class="mm-k">Through Dec 31</div><div class="mm-v num fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=month" data-field="rpv" data-fmt="price">—</div></div>
+          <div><div class="mm-k">Season</div><div class="mm-v num fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="rpv" data-fmt="price">—</div></div>
+        </div>
+      </article>
+      <article class="mm-tile">
+        <div><h2 class="mm-tile-title">Resort EBITDA</h2><div class="mm-place">Ski season, before golf and real estate</div></div>
+        <div class="mm-stats three">
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="ebitda" data-fmt="short">—</div><div class="mm-lab">EBITDA</div></div>
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="margin" data-fmt="pct1">—</div><div class="mm-lab">Margin</div></div>
+          <div><div class="mm-big three snug" data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="ebitda_pv" data-fmt="price">—</div><div class="mm-lab">Per visit</div></div>
+        </div>
+        <div class="mm-foot">
+          <div><div class="mm-k">Through Dec 31</div><div class="mm-v num fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=month" data-field="ebitda" data-fmt="money">—</div></div>
+          <div><div class="mm-k">Season</div><div class="mm-v num fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="ebitda" data-fmt="money">—</div></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="mm-fpa-grid" aria-label="FP&amp;A charts">
+      <article class="mm-card" id="fpa-visits">
+        <div>
+          <h2 class="mm-card-title">Skier visits vs capacity</h2>
+          <p class="mm-note">Tickets each day against the 2,820 working capacity. <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=month" data-field="days_over" data-fmt="int">—</b> of the <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=month" data-field="days" data-fmt="int">—</b> days to Dec 31 run over it, every one a weekend, while midweek days sit a quarter to a third full.</p>
+        </div>
+        <ul class="mm-legend"><li><i style="background: var(--fpa-actual)"></i>Actual</li><li><i style="background: var(--mint)"></i>Forecast</li><li><i class="dash" style="border-color: var(--gold)"></i>Capacity</li></ul>
+        <div class="mm-chart" data-draw="fpavisits" data-source="fpa_days" role="img" aria-label="Bar chart of skier visits per day from opening to December 31 against the 2,820 capacity line"></div>
+      </article>
+
+      <article class="mm-card" id="fpa-mix">
+        <div>
+          <h2 class="mm-card-title">Visit mix by product</h2>
+          <p class="mm-note">Share of visits by ticket type. Pass and Ikon visits are already paid for, so day-of and advanced tickets carry most of the yield on any given day.</p>
+        </div>
+        <ul class="mm-legend"><li><i style="background: #3987e5"></i>Pass</li><li><i style="background: #d95926"></i>Advanced</li><li><i style="background: #199e70"></i>Day of</li><li><i style="background: #c98500"></i>Ikon</li></ul>
+        <div class="mm-chart" data-draw="fpamix" data-source="fpa_days" role="img" aria-label="Stacked bars of visit share by ticket type, actual to date and forecast for the rest of December"></div>
+      </article>
+
+      <article class="mm-card" id="fpa-per-visit">
+        <div>
+          <h2 class="mm-card-title">Revenue per visit by day</h2>
+          <p class="mm-note">ETP is lift revenue per visit; all-in adds lessons, rentals, F&amp;B, retail, lodging fees and other activities. The gap between the lines is what each guest spends beyond the lift.</p>
+        </div>
+        <ul class="mm-legend"><li><i class="ln" style="background: #3987e5"></i>All-in per visit</li><li><i class="ln" style="background: #d95926"></i>ETP</li><li><i class="dash" style="border-color: var(--label)"></i>Forecast</li></ul>
+        <div class="mm-chart" data-draw="fpaperday" data-source="fpa_days" role="img" aria-label="Line chart of daily all-in revenue per visit and lift revenue per visit"></div>
+      </article>
+
+      <article class="mm-card" id="fpa-rpv-mix">
+        <div>
+          <h2 class="mm-card-title">Where each visit's revenue comes from</h2>
+          <p class="mm-note">Season forecast revenue by line divided by <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="visits" data-fmt="int">—</b> visits. Together they make <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="rpv" data-fmt="price">—</b> all-in revenue per visit.</p>
+        </div>
+        <div class="mm-chart" data-draw="fparpv" data-source="pnl" role="img" aria-label="Bar chart of season revenue per visit by revenue line"></div>
+      </article>
+
+      <article class="mm-card" id="fpa-bridge">
+        <div>
+          <h2 class="mm-card-title">Season revenue to EBITDA</h2>
+          <p class="mm-note">The season P&amp;L forecast as a bridge. Labor is the largest cost at <b class="fc" data-draw="fixed" data-source="fpa_kpis" data-where="scope=season" data-field="labor_pv" data-fmt="price">—</b> per visit. Golf and real estate are not in it.</p>
+        </div>
+        <ul class="mm-legend"><li><i style="background: var(--mint)"></i>Revenue &amp; EBITDA</li><li><i style="background: var(--neg)"></i>Costs</li></ul>
+        <div class="mm-chart" data-draw="fpabridge" data-source="pnl" role="img" aria-label="Waterfall chart from season revenue through costs to EBITDA"></div>
+      </article>
+
+      <article class="mm-card" id="fpa-flow">
+        <div>
+          <h2 class="mm-card-title">Flow-through and breakeven</h2>
+          <p class="mm-note">Each actual day's visits against its EBITDA. The fitted line says each extra visit adds about <b data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="slope" data-fmt="dollars">—</b> of EBITDA, and a day needs about <b data-draw="fixed" data-source="fpa_kpis" data-where="scope=actual" data-field="breakeven" data-fmt="int">—</b> visits to break even.</p>
+        </div>
+        <ul class="mm-legend"><li><i style="background: var(--fpa-actual); border-radius: 50%"></i>Actual day</li><li><i class="dash" style="border-color: var(--gold)"></i>Fitted line</li></ul>
+        <div class="mm-chart" data-draw="fpaflow" data-source="fpa_days" role="img" aria-label="Scatter plot of daily visits against daily EBITDA with a fitted line and breakeven point"></div>
+      </article>
+
+      <article class="mm-card" id="fpa-labor">
+        <div>
+          <h2 class="mm-card-title">Labor cost per visit</h2>
+          <p class="mm-note">Labor and benefits per visit on each actual day. Staffing is largely fixed, so quiet midweek days cost three to four times more per guest than busy weekends.</p>
+        </div>
+        <ul class="mm-legend"><li><i style="background: var(--fpa-actual)"></i>Actual</li><li><i class="dash" style="border-color: var(--mint)"></i>Season forecast</li></ul>
+        <div class="mm-chart" data-draw="fpalabor" data-source="fpa_days" role="img" aria-label="Bar chart of labor cost per visit for each actual day"></div>
+      </article>
+
+      <article class="mm-card" id="fpa-departments">
+        <div>
+          <h2 class="mm-card-title">Department profit</h2>
+          <p class="mm-note">Season forecast profit and margin for each department with its own P&amp;L, including golf for May to October 2027. Lift and mountain operations run through the Summary P&amp;L.</p>
+        </div>
+        <div class="mm-chart" data-draw="fpadept" data-source="fb_pnl" role="img" aria-label="Bar chart of season profit by department with margins"></div>
+      </article>
+
+      <article class="mm-card" id="fpa-terrain">
+        <div>
+          <h2 class="mm-card-title">Terrain and lifts open</h2>
+          <p class="mm-note">Share of the 58 runs and 7 lifts open on each actual day. These drive visits early in the season; a plan line can be added once there's an opening plan to measure against.</p>
+        </div>
+        <ul class="mm-legend"><li><i class="ln" style="background: #3987e5"></i>Terrain open</li><li><i class="ln" style="background: #d95926"></i>Lifts open</li></ul>
+        <div class="mm-chart" data-draw="fpaterrain" data-source="fpa_days" role="img" aria-label="Line chart of terrain and lifts open as a share of the total"></div>
+      </article>
+
+      <article class="mm-card" id="fpa-lodging">
+        <div>
+          <h2 class="mm-card-title">Lodging occupancy</h2>
+          <p class="mm-note">Share of the 250 managed units sold each night. The season is forecast at <b class="fc" data-draw="fixed" data-source="lodging_pnl" data-where="line=Occupancy" data-field="season" data-fmt="pct1">—</b> occupancy, a <b class="fc" data-draw="fixed" data-source="lodging_pnl" data-where="line=Average%20daily%20rate" data-field="season" data-fmt="price">—</b> ADR and <b class="fc" data-draw="fixed" data-source="lodging_pnl" data-where="line=RevPAR" data-field="season" data-fmt="price">—</b> RevPAR.</p>
+        </div>
+        <ul class="mm-legend"><li><i style="background: var(--fpa-actual)"></i>Actual</li><li><i style="background: var(--mint)"></i>Forecast</li></ul>
+        <div class="mm-chart" data-draw="fpalodging" data-source="fpa_days" role="img" aria-label="Bar chart of nightly lodging occupancy from opening to December 31"></div>
+      </article>
+
+      <article class="mm-card wide" id="fpa-waiting">
+        <div>
+          <h2 class="mm-card-title">Waiting on data</h2>
+          <p class="mm-note">Executive metrics that need a source system before they can be charted.</p>
+        </div>
+        <dl class="mm-waiting">
+          <div><dt>Pass sales vs last year</dt><dd>Units and revenue by pass type from the ticketing system, with last season for comparison.</dd></div>
+          <div><dt>Lodging pace</dt><dd>Room nights and revenue on the books for future dates from the property management system, against the same point last year.</dd></div>
+          <div><dt>Lift uptime</dt><dd>Scheduled hours against hours running for each lift, from lift maintenance logs.</dd></div>
+          <div><dt>Terrain open vs plan</dt><dd>An opening plan by date, so actual terrain can be measured against it.</dd></div>
+          <div><dt>Liquidity at the seasonal low</dt><dd>Cash, the revolver and covenant headroom by month from accounting, usually tightest in early fall.</dd></div>
+          <div><dt>Budget and prior year</dt><dd>A budget and last season's actuals, so every chart here can show variance, not just results.</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <p class="mm-small">All figures are illustrative sample data, not Tamarack results. Each ticket counts as one skier visit. ETP here is lift revenue divided by visits, with pass revenue as booked in the sample P&amp;L rather than spread over pass holders' visits. Flow-through and breakeven come from a straight line fitted to the actual days, so they will move as more days come in. The season runs Nov 28 to Apr 4.</p>
   </div>
 </div>
 
@@ -1617,15 +1816,617 @@
     });
   });
 
+
+  // ---------- FP&A ----------
+  const SEASON_START = '2026-11-28';
+  const SEASON_END = '2027-04-04';
+  const SEASON_DAYS = d3.utcDay.count(asDate(SEASON_START), asDate(SEASON_END)) + 1;
+  const SERIES = ['#3987e5', '#d95926', '#199e70', '#c98500'];
+  const FPA_ACTUAL = 'var(--fpa-actual)';
+  const shortMoney = (v) => (v < 0 ? '−' : '') + '$' + d3.format('.3~s')(Math.abs(v));
+  FORMATS.short = shortMoney;
+  FORMATS.pct1 = d3.format('.1%');
+  const pnlLine = (rows, name) => rows.find((r) => r.line === name);
+  const dayKey = (date) => 'd' + date.replaceAll('-', '');
+
+  dash.calc('fpa_days', {
+    inputs: ['daily', 'revenue_daily', 'pnl', 'conditions', 'lodging_daily'],
+    title: 'FP&A by day',
+    description: 'Joins visits, revenue, P&L, conditions and lodging by date. Each ticket is one visit. ETP is lift revenue per visit; all-in adds every department. EBITDA and labor come from the daily P&L, so they exist for actual days only. Terrain and lifts open are shares of all runs and lifts.',
+    fn: (daily, revenue_daily, pnl, conditions, lodging_daily) => {
+      const rev = byDate(revenue_daily);
+      const snow = byDate(conditions);
+      const lodge = byDate(lodging_daily);
+      const ebitda = pnlLine(pnl, 'EBITDA');
+      const labor = pnlLine(pnl, 'Labor & benefits');
+      return daily.map((r) => {
+        const v = rev.get(r.date);
+        const c = snow.get(r.date);
+        const l = lodge.get(r.date);
+        const key = dayKey(r.date);
+        const revenue = r.total_revenue + v.lessons + v.rentals + v.retail + v.fb + v.rooms + v.other;
+        const booked = r.status === 'actual' && typeof ebitda[key] === 'number';
+        return {
+          date: r.date,
+          day: r.day,
+          status: r.status,
+          visits: r.total,
+          capacity_limit: v.mountain_capacity,
+          capacity: r.total / v.mountain_capacity,
+          pass: r.pass,
+          advanced: r.advanced,
+          day_of: r.day_of,
+          ikon: r.ikon,
+          lift_rev: r.total_revenue,
+          etp: r.total_revenue / r.total,
+          revenue,
+          rpv: revenue / r.total,
+          ebitda: booked ? ebitda[key] : null,
+          labor: booked ? labor[key] : null,
+          labor_pv: booked ? labor[key] / r.total : null,
+          terrain: c ? c.runs_open / c.runs_total : null,
+          lifts: c ? c.lifts_open / c.lifts_total : null,
+          occupancy: l ? l.occupancy : null,
+          adr: l ? l.adr : null,
+          revpar: l ? l.revpar : null,
+          units: l ? l.total : null,
+        };
+      });
+    },
+  });
+
+  dash.calc('fpa_kpis', {
+    inputs: ['daily', 'revenue_daily', 'pnl'],
+    title: 'FP&A key metrics',
+    description: 'Visits, ETP, all-in revenue per visit, labor per visit and EBITDA for three scopes: actual days to date (adding the daily P&L columns), opening through Dec 31, and the season (Nov 28 to Apr 4). Capacity is visits over days times daily capacity. Slope and breakeven come from a least-squares line of daily EBITDA on daily visits across the actual days.',
+    fn: (daily, revenue_daily, pnl) => {
+      const cap = revenue_daily[0].mountain_capacity;
+      const act = daily.filter((r) => r.status === 'actual' && typeof pnlLine(pnl, 'EBITDA')[dayKey(r.date)] === 'number');
+      const keys = act.map((r) => dayKey(r.date));
+      const pick = (name, scope) => {
+        const row = pnlLine(pnl, name);
+        return scope === 'actual' ? d3.sum(keys, (k) => row[k]) : row[scope];
+      };
+      const xs = act.map((r) => r.total);
+      const ys = keys.map((k) => pnlLine(pnl, 'EBITDA')[k]);
+      const mx = d3.mean(xs);
+      const my = d3.mean(ys);
+      const slope = d3.sum(xs, (x, i) => (x - mx) * (ys[i] - my)) / d3.sum(xs, (x) => (x - mx) ** 2);
+      const intercept = my - slope * mx;
+      const days = { actual: act.length, month: daily.length, season: SEASON_DAYS };
+      const rowsFor = { actual: act, month: daily, season: null };
+      return ['actual', 'month', 'season'].map((scope) => {
+        const visits = pick('Tickets', scope);
+        const lift = pick('Lift tickets & passes', scope);
+        const revenue = pick('Total revenue', scope);
+        const labor = pick('Labor & benefits', scope);
+        const ebitda = pick('EBITDA', scope);
+        const rows = rowsFor[scope];
+        return {
+          scope,
+          days: days[scope],
+          visits,
+          per_day: Math.round(visits / days[scope]),
+          capacity: visits / (days[scope] * cap),
+          days_over: rows ? rows.filter((r) => r.total > cap).length : null,
+          pass_share: rows ? d3.sum(rows, (r) => r.pass + r.ikon) / d3.sum(rows, (r) => r.total) : null,
+          lift_rev: lift,
+          etp: roundPrice(lift / visits),
+          revenue,
+          rpv: roundPrice(revenue / visits),
+          nonlift: roundPrice((revenue - lift) / visits),
+          labor,
+          labor_pv: roundPrice(labor / visits),
+          ebitda,
+          margin: scope === 'actual' ? ebitda / revenue : pick('EBITDA margin', scope),
+          ebitda_pv: roundPrice(ebitda / visits),
+          slope: scope === 'actual' ? slope : null,
+          intercept: scope === 'actual' ? intercept : null,
+          breakeven: scope === 'actual' ? Math.round(-intercept / slope) : null,
+        };
+      });
+    },
+  });
+
+  dash.draw('lastactual', (el) => {
+    const g = dash.data('conditions');
+    el.textContent = g.status === 'ok' && g.data.length ? d3.utcFormat(el.dataset.fmt)(asDate(g.data[g.data.length - 1].date)) : '—';
+  });
+
+  // Chart scaffolding shared by every FP&A chart.
+  const fpaData = (id) => {
+    const g = dash.data(id);
+    return g.status === 'ok' && g.data && g.data.length ? g.data : null;
+  };
+  const chartFrame = (el, height, m) => {
+    const w = el.clientWidth;
+    if (!w) return null;
+    const svg = d3.create('svg').attr('width', w).attr('height', height).attr('viewBox', `0 0 ${w} ${height}`).attr('aria-hidden', 'true');
+    const tip = document.createElement('div');
+    tip.className = 'mm-tip';
+    tip.setAttribute('aria-hidden', 'true');
+    el.replaceChildren(svg.node(), tip);
+    return { el, svg, tip, w, h: height, x0: m.l, x1: w - m.r, y0: height - m.b, y1: m.t };
+  };
+  const showTip = (f, title, rows, x, y) => {
+    const head = document.createElement('div');
+    head.className = 'mm-tip-title';
+    head.textContent = title;
+    const items = rows.map(([label, value, color]) => {
+      const row = document.createElement('div');
+      row.className = 'mm-tip-row';
+      if (color) {
+        const swatch = document.createElement('i');
+        swatch.style.background = color;
+        row.append(swatch);
+      }
+      const k = document.createElement('span');
+      k.textContent = label;
+      const v = document.createElement('b');
+      v.textContent = value;
+      row.append(k, v);
+      return row;
+    });
+    f.tip.replaceChildren(head, ...items);
+    f.tip.style.opacity = '1';
+    const tw = f.tip.offsetWidth;
+    const th = f.tip.offsetHeight;
+    let left = x + 14;
+    if (left + tw > f.w) left = x - tw - 14;
+    let top = y - th - 12;
+    if (top < 0) top = y + 16;
+    f.tip.style.left = Math.max(0, left) + 'px';
+    f.tip.style.top = top + 'px';
+  };
+  const hideTip = (f) => { f.tip.style.opacity = '0'; };
+  const pointer = (f, event) => d3.pointer(event, f.svg.node());
+  const yGrid = (f, y, fmt, count = 4) => {
+    const g = f.svg.append('g').attr('class', 'ax');
+    y.ticks(count).forEach((t) => {
+      g.append('line').attr('class', 'gl').attr('x1', f.x0).attr('x2', f.x1).attr('y1', y(t)).attr('y2', y(t));
+      g.append('text').attr('x', f.x0 - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmt(t));
+    });
+  };
+  const dateTicks = (f, x, rows) => {
+    const g = f.svg.append('g').attr('class', 'ax');
+    const every = f.x1 - f.x0 < 360 ? 14 : 7;
+    rows.forEach((r, i) => {
+      if (i % every) return;
+      g.append('text').attr('x', x(r.date) + x.bandwidth() / 2).attr('y', f.y0 + 17).attr('text-anchor', 'middle')
+        .text(d3.utcFormat('%b %-d')(asDate(r.date)));
+    });
+  };
+  const forecastBand = (f, x, rows) => {
+    const first = rows.find((r) => r.status !== 'actual');
+    if (!first) return;
+    const left = x(first.date) - (x.step() - x.bandwidth()) / 2;
+    f.svg.append('rect').attr('x', left).attr('y', f.y1).attr('width', f.x1 - left).attr('height', f.y0 - f.y1).attr('fill', 'rgba(82,183,136,.06)');
+    f.svg.append('text').attr('class', 'tag').attr('x', left + 6).attr('y', f.y1 - 7).text('Forecast');
+  };
+  const baseline = (f, y) => f.svg.append('line').attr('class', 'base').attr('x1', f.x0).attr('x2', f.x1).attr('y1', y).attr('y2', y);
+  // A bar with 4px rounded ends away from its baseline.
+  const vBar = (x, y, w, h, r = 4) => {
+    const k = Math.max(0, Math.min(r, w / 2, h));
+    return `M${x},${y + h}V${y + k}Q${x},${y} ${x + k},${y}H${x + w - k}Q${x + w},${y} ${x + w},${y + k}V${y + h}Z`;
+  };
+  const hBar = (x, y, w, h, r = 4) => {
+    const k = Math.max(0, Math.min(r, h / 2, w));
+    return `M${x},${y}H${x + w - k}Q${x + w},${y} ${x + w},${y + k}V${y + h - k}Q${x + w},${y + h} ${x + w - k},${y + h}H${x}Z`;
+  };
+  const dayTitle = (r) => d3.utcFormat('%a, %b %-d')(asDate(r.date)) + (r.status === 'actual' ? ' · Actual' : ' · Forecast');
+  const isForecast = (r) => r.status !== 'actual';
+
+  // Daily bars with actual in light ink and forecast in green, plus hover.
+  const dailyBars = (el, rows, opts) => {
+    const f = chartFrame(el, opts.height || 230, { t: 22, r: 12, b: 26, l: 46 });
+    if (!f) return;
+    const x = d3.scaleBand(rows.map((r) => r.date), [f.x0, f.x1]).paddingInner(0.2);
+    const y = d3.scaleLinear([0, opts.max], [f.y0, f.y1]).nice();
+    forecastBand(f, x, rows);
+    yGrid(f, y, opts.yfmt);
+    const bars = f.svg.append('g').selectAll('path').data(rows).join('path')
+      .attr('d', (r) => vBar(x(r.date), y(opts.value(r)), x.bandwidth(), y(0) - y(opts.value(r))))
+      .attr('fill', (r) => (isForecast(r) ? 'var(--mint)' : FPA_ACTUAL));
+    baseline(f, y(0));
+    if (opts.ref) opts.ref(f, y);
+    dateTicks(f, x, rows);
+    f.svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.date) - (x.step() - x.bandwidth()) / 2).attr('width', x.step())
+      .attr('y', f.y1).attr('height', f.y0 - f.y1).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (event, r) => {
+        bars.attr('opacity', (d) => (d === r ? 1 : 0.4));
+        const [px, py] = pointer(f, event);
+        showTip(f, dayTitle(r), opts.tip(r), px, py);
+      })
+      .on('pointerleave', () => {
+        bars.attr('opacity', 1);
+        hideTip(f);
+      });
+  };
+  const refLine = (f, yv, color, text, below) => {
+    f.svg.append('line').attr('x1', f.x0).attr('x2', f.x1).attr('y1', yv).attr('y2', yv)
+      .attr('stroke', color).attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+    f.svg.append('text').attr('class', 'ref').attr('x', f.x1).attr('y', yv + (below ? 14 : -6)).attr('text-anchor', 'end').text(text);
+  };
+
+  dash.draw('fpavisits', (el) => {
+    const rows = fpaData('fpa_days');
+    if (!rows) return;
+    const cap = rows[0].capacity_limit;
+    dailyBars(el, rows, {
+      max: d3.max(rows, (r) => r.visits) * 1.05,
+      value: (r) => r.visits,
+      yfmt: d3.format('~s'),
+      ref: (f, y) => refLine(f, y(cap), 'var(--gold)', 'Capacity ' + fInt(cap)),
+      tip: (r) => [['Visits', fInt(r.visits)], ['Of capacity', FORMATS.pct(r.capacity)], ['ETP', FORMATS.price(r.etp)], ['All-in per visit', FORMATS.price(r.rpv)]],
+    });
+  });
+
+  dash.draw('fpalodging', (el) => {
+    const rows = fpaData('fpa_days');
+    if (!rows) return;
+    dailyBars(el, rows, {
+      max: 1,
+      value: (r) => r.occupancy,
+      yfmt: d3.format('.0%'),
+      tip: (r) => [['Occupancy', FORMATS.pct(r.occupancy)], ['Units sold', fInt(r.units) + ' of 250'], ['ADR', FORMATS.price(r.adr)], ['RevPAR', FORMATS.price(r.revpar)]],
+    });
+  });
+
+  dash.draw('fpalabor', (el) => {
+    const rows = (fpaData('fpa_days') || []).filter((r) => r.labor_pv !== null);
+    const kpis = fpaData('fpa_kpis');
+    if (!rows.length || !kpis) return;
+    const season = kpis.find((k) => k.scope === 'season').labor_pv;
+    dailyBars(el, rows, {
+      max: d3.max(rows, (r) => r.labor_pv) * 1.05,
+      value: (r) => r.labor_pv,
+      yfmt: (v) => '$' + v,
+      ref: (f, y) => refLine(f, y(season), 'var(--mint)', 'Season ' + FORMATS.price(season)),
+      tip: (r) => [['Labor per visit', FORMATS.price(r.labor_pv)], ['Labor & benefits', FORMATS.money(r.labor)], ['Visits', fInt(r.visits)]],
+    });
+  });
+
+  // Daily lines on one axis, solid for actual and dashed for forecast, with a crosshair.
+  const dailyLines = (el, rows, opts) => {
+    const f = chartFrame(el, 230, { t: 22, r: 70, b: 26, l: 46 });
+    if (!f) return;
+    const x = d3.scaleBand(rows.map((r) => r.date), [f.x0, f.x1]).paddingInner(0.2);
+    const cx = (r) => x(r.date) + x.bandwidth() / 2;
+    const y = d3.scaleLinear(opts.domain, [f.y0, f.y1]).nice();
+    forecastBand(f, x, rows);
+    yGrid(f, y, opts.yfmt);
+    baseline(f, y(opts.domain[0]));
+    dateTicks(f, x, rows);
+    const lastActual = rows.reduce((i, r, k) => (isForecast(r) ? i : k), 0);
+    const actualRows = rows.slice(0, lastActual + 1);
+    const forecastRows = rows.slice(lastActual);
+    opts.series.forEach((s) => {
+      const line = d3.line().x(cx).y((r) => y(r[s.key]));
+      const style = (p) => p.attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+      style(f.svg.append('path').attr('d', line(actualRows)));
+      if (forecastRows.length > 1) style(f.svg.append('path').attr('d', line(forecastRows)).attr('stroke-dasharray', '5 4'));
+    });
+    // Direct labels at the right end, nudged apart so they never overlap.
+    const end = rows[rows.length - 1];
+    const labels = opts.series.map((s) => ({ s, y: y(end[s.key]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labels.length; i += 1) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 14);
+    labels.forEach(({ s, y: ly }) => {
+      f.svg.append('text').attr('class', 'lbl').attr('x', cx(end) + 8).attr('y', ly).attr('dy', '0.32em').text(s.name);
+    });
+    const cross = f.svg.append('line').attr('y1', f.y1).attr('y2', f.y0).attr('stroke', 'var(--label)').attr('stroke-width', 1).attr('opacity', 0);
+    const dots = f.svg.append('g').selectAll('circle').data(opts.series).join('circle').attr('r', 4)
+      .attr('fill', (s) => s.color).attr('stroke', 'var(--ink)').attr('stroke-width', 2).attr('opacity', 0);
+    f.svg.append('rect').attr('x', f.x0).attr('y', f.y1).attr('width', f.x1 - f.x0).attr('height', f.y0 - f.y1).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (event) => {
+        const [px, py] = pointer(f, event);
+        const i = Math.max(0, Math.min(rows.length - 1, Math.round((px - f.x0 - x.bandwidth() / 2) / x.step())));
+        const r = rows[i];
+        cross.attr('x1', cx(r)).attr('x2', cx(r)).attr('opacity', 0.6);
+        dots.attr('cx', cx(r)).attr('cy', (s) => y(r[s.key])).attr('opacity', 1);
+        showTip(f, dayTitle(r), opts.tip(r), cx(r), py);
+      })
+      .on('pointerleave', () => {
+        cross.attr('opacity', 0);
+        dots.attr('opacity', 0);
+        hideTip(f);
+      });
+  };
+
+  dash.draw('fpaperday', (el) => {
+    const rows = fpaData('fpa_days');
+    if (!rows) return;
+    dailyLines(el, rows, {
+      domain: [0, d3.max(rows, (r) => r.rpv) * 1.08],
+      yfmt: (v) => '$' + v,
+      series: [{ key: 'rpv', name: 'All-in', color: SERIES[0] }, { key: 'etp', name: 'ETP', color: SERIES[1] }],
+      tip: (r) => [['All-in per visit', FORMATS.price(r.rpv), SERIES[0]], ['ETP', FORMATS.price(r.etp), SERIES[1]], ['Beyond the lift', FORMATS.price(r.rpv - r.etp)], ['Visits', fInt(r.visits)]],
+    });
+  });
+
+  dash.draw('fpaterrain', (el) => {
+    const rows = (fpaData('fpa_days') || []).filter((r) => r.terrain !== null);
+    if (!rows.length) return;
+    dailyLines(el, rows, {
+      domain: [0, 1],
+      yfmt: d3.format('.0%'),
+      series: [{ key: 'terrain', name: 'Terrain', color: SERIES[0] }, { key: 'lifts', name: 'Lifts', color: SERIES[1] }],
+      tip: (r) => [['Terrain open', FORMATS.pct(r.terrain), SERIES[0]], ['Lifts open', FORMATS.pct(r.lifts), SERIES[1]], ['Visits', fInt(r.visits)]],
+    });
+  });
+
+  // Horizontal bars: a label column, the bar, and its value at the end.
+  const hBars = (el, items, opts) => {
+    const rowH = opts.rowH || 30;
+    const labelW = Math.min(150, Math.max(110, el.clientWidth * 0.3));
+    const f = chartFrame(el, items.length * rowH + 8, { t: 4, r: opts.valueW || 64, b: 4, l: labelW });
+    if (!f) return;
+    const x = d3.scaleLinear([0, d3.max(items, (d) => d.value)], [f.x0, f.x1]);
+    const g = f.svg.append('g').selectAll('g').data(items).join('g').attr('transform', (d, i) => `translate(0,${f.y1 + i * rowH})`);
+    g.append('text').attr('class', 'lbl').attr('x', f.x0 - 10).attr('y', rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((d) => d.name);
+    const bars = g.append('path').attr('d', (d) => hBar(f.x0, (rowH - Math.min(22, rowH - 12)) / 2, Math.max(2, x(d.value) - f.x0), Math.min(22, rowH - 12))).attr('fill', opts.color || 'var(--mint)');
+    g.append('text').attr('class', 'val').attr('x', (d) => x(d.value) + 8).attr('y', rowH / 2).attr('dy', '0.32em').text((d) => d.label);
+    f.svg.append('line').attr('class', 'base').attr('x1', f.x0).attr('x2', f.x0).attr('y1', f.y1).attr('y2', f.y0);
+    g.append('rect').attr('x', 0).attr('width', f.w).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (event, d) => {
+        bars.attr('opacity', (b) => (b === d ? 1 : 0.4));
+        const [px, py] = pointer(f, event);
+        showTip(f, d.name, d.tip, px, py);
+      })
+      .on('pointerleave', () => {
+        bars.attr('opacity', 1);
+        hideTip(f);
+      });
+  };
+
+  dash.draw('fparpv', (el) => {
+    const pnl = fpaData('pnl');
+    if (!pnl) return;
+    const visits = pnlLine(pnl, 'Tickets').season;
+    const total = pnlLine(pnl, 'Total revenue').season;
+    const lines = [['Lift tickets & passes', 'Lift tickets'], ['Food & beverage', 'Food & beverage'], ['Lessons', 'Lessons'], ['Rooms', 'Lodging fees'], ['Rentals', 'Rentals'], ['Other activities', 'Other activities'], ['Retail', 'Retail']];
+    const items = lines.map(([line, name]) => {
+      const revenue = pnlLine(pnl, line).season;
+      return {
+        name,
+        value: revenue / visits,
+        label: FORMATS.price(revenue / visits),
+        tip: [['Per visit', FORMATS.price(revenue / visits)], ['Season revenue', FORMATS.money(revenue)], ['Share of revenue', FORMATS.pct1(revenue / total)]],
+      };
+    }).sort((a, b) => b.value - a.value);
+    hBars(el, items, { valueW: 64 });
+  });
+
+  dash.draw('fpadept', (el) => {
+    const sources = [['fb_pnl', 'Food & beverage', 'Total F&B revenue'], ['golf_pnl', 'Golf (2027)', 'Total revenue'], ['lodging_pnl', 'Lodging fees', 'Total fee income'], ['retail_pnl', 'Retail', 'Total retail revenue']];
+    const items = [];
+    sources.forEach(([id, name, revenueLine]) => {
+      const rows = fpaData(id);
+      if (!rows) return;
+      const profit = pnlLine(rows, 'Department profit').season;
+      const margin = pnlLine(rows, 'Department margin').season;
+      const revenue = pnlLine(rows, revenueLine).season;
+      items.push({
+        name,
+        value: profit,
+        label: shortMoney(profit) + ' · ' + d3.format('.0%')(margin),
+        tip: [['Profit', FORMATS.money(profit)], ['Margin', FORMATS.pct1(margin)], ['Revenue', FORMATS.money(revenue)]],
+      });
+    });
+    if (!items.length) return;
+    hBars(el, items.sort((a, b) => b.value - a.value), { valueW: 104, rowH: 44 });
+  });
+
+  dash.draw('fpamix', (el) => {
+    const rows = fpaData('fpa_days');
+    if (!rows) return;
+    const products = [['pass', 'Pass'], ['advanced', 'Advanced'], ['day_of', 'Day of'], ['ikon', 'Ikon']];
+    const fmt = d3.utcFormat('%b %-d');
+    const groups = [rows.filter((r) => !isForecast(r)), rows.filter(isForecast)].filter((g) => g.length).map((g) => {
+      const total = d3.sum(g, (r) => r.visits);
+      const name = fmt(asDate(g[0].date)) + ' to ' + fmt(asDate(g[g.length - 1].date)) + (isForecast(g[0]) ? ' · Forecast' : ' · Actual');
+      return { name, total, parts: products.map(([key, label], i) => ({ key, label, color: SERIES[i], visits: d3.sum(g, (r) => r[key]), share: d3.sum(g, (r) => r[key]) / total })) };
+    });
+    const rowH = 84;
+    const f = chartFrame(el, groups.length * rowH, { t: 0, r: 0, b: 0, l: 0 });
+    if (!f) return;
+    const x = d3.scaleLinear([0, 1], [f.x0, f.x1]);
+    const segs = [];
+    groups.forEach((grp, gi) => {
+      const top = gi * rowH;
+      f.svg.append('text').attr('class', 'lbl').attr('x', f.x0).attr('y', top + 14).text(grp.name + ' · ' + fInt(grp.total) + ' visits');
+      let acc = 0;
+      grp.parts.forEach((p, i) => {
+        const left = x(acc) + (i ? 1 : 0);
+        const right = x(acc + p.share) - (i < grp.parts.length - 1 ? 1 : 0);
+        acc += p.share;
+        const w = Math.max(0, right - left);
+        const first = i === 0;
+        const last = i === grp.parts.length - 1;
+        const y0 = top + 24;
+        const h = 36;
+        const k = 4;
+        const d = `M${left + (first ? k : 0)},${y0}H${right - (last ? k : 0)}${last ? `Q${right},${y0} ${right},${y0 + k}V${y0 + h - k}Q${right},${y0 + h} ${right - k},${y0 + h}` : `V${y0 + h}`}H${left + (first ? k : 0)}${first ? `Q${left},${y0 + h} ${left},${y0 + h - k}V${y0 + k}Q${left},${y0} ${left + k},${y0}` : `V${y0}`}Z`;
+        const seg = f.svg.append('path').attr('d', d).attr('fill', p.color).datum(Object.assign({ group: grp.name }, p));
+        segs.push(seg);
+        if (w > 38) f.svg.append('text').attr('class', 'inside').attr('x', left + w / 2).attr('y', y0 + h / 2).attr('dy', '0.32em').attr('text-anchor', 'middle').attr('pointer-events', 'none').text(d3.format('.0%')(p.share));
+        seg.on('pointerenter pointermove', (event, s) => {
+          segs.forEach((o) => o.attr('opacity', o === seg ? 1 : 0.45));
+          const [px, py] = pointer(f, event);
+          showTip(f, s.label, [['Share', FORMATS.pct1(s.share), s.color], ['Visits', fInt(s.visits)], ['Period', s.group.split(' · ')[0]]], px, py);
+        }).on('pointerleave', () => {
+          segs.forEach((o) => o.attr('opacity', 1));
+          hideTip(f);
+        });
+      });
+    });
+  });
+
+  dash.draw('fpaflow', (el) => {
+    const rows = (fpaData('fpa_days') || []).filter((r) => r.ebitda !== null);
+    const kpis = fpaData('fpa_kpis');
+    if (rows.length < 2 || !kpis) return;
+    const fit = kpis.find((k) => k.scope === 'actual');
+    const f = chartFrame(el, 250, { t: 22, r: 16, b: 34, l: 56 });
+    if (!f) return;
+    const x = d3.scaleLinear([0, d3.max(rows, (r) => r.visits) * 1.08], [f.x0, f.x1]).nice();
+    const ext = d3.extent(rows, (r) => r.ebitda);
+    const y = d3.scaleLinear([Math.min(0, ext[0]) * 1.15, Math.max(0, ext[1]) * 1.15], [f.y0, f.y1]).nice();
+    yGrid(f, y, shortMoney, 5);
+    const ax = f.svg.append('g').attr('class', 'ax');
+    x.ticks(5).forEach((t) => ax.append('text').attr('x', x(t)).attr('y', f.y0 + 17).attr('text-anchor', 'middle').text(d3.format('~s')(t)));
+    ax.append('text').attr('x', f.x1).attr('y', f.y0 + 31).attr('text-anchor', 'end').text('visits per day');
+    f.svg.append('line').attr('class', 'base').attr('x1', f.x0).attr('x2', f.x1).attr('y1', y(0)).attr('y2', y(0));
+    const [lo, hi] = y.domain();
+    const atY = (v) => (v - fit.intercept) / fit.slope;
+    const d0 = Math.max(x.domain()[0], fit.slope > 0 ? atY(lo) : atY(hi));
+    const d1 = Math.min(x.domain()[1], fit.slope > 0 ? atY(hi) : atY(lo));
+    f.svg.append('line').attr('x1', x(d0)).attr('x2', x(d1)).attr('y1', y(fit.intercept + fit.slope * d0)).attr('y2', y(fit.intercept + fit.slope * d1))
+      .attr('stroke', 'var(--gold)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+    const bx = x(fit.breakeven);
+    f.svg.append('line').attr('x1', bx).attr('x2', bx).attr('y1', y(0)).attr('y2', f.y1).attr('stroke', 'var(--label)').attr('stroke-dasharray', '2 3');
+    f.svg.append('text').attr('class', 'ref').attr('x', bx + 6).attr('y', f.y1 + 4).attr('dy', '0.32em').text('Breakeven ≈ ' + fInt(fit.breakeven) + ' visits');
+    const dots = f.svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => x(r.visits)).attr('cy', (r) => y(r.ebitda)).attr('r', 5)
+      .attr('fill', FPA_ACTUAL).attr('stroke', 'var(--ink)').attr('stroke-width', 2);
+    const voronoi = d3.Delaunay.from(rows, (r) => x(r.visits), (r) => y(r.ebitda));
+    f.svg.append('rect').attr('x', f.x0).attr('y', f.y1).attr('width', f.x1 - f.x0).attr('height', f.y0 - f.y1).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (event) => {
+        const [px, py] = pointer(f, event);
+        const r = rows[voronoi.find(px, py)];
+        if (Math.hypot(x(r.visits) - px, y(r.ebitda) - py) > 40) {
+          dots.attr('opacity', 1).attr('r', 5);
+          hideTip(f);
+          return;
+        }
+        dots.attr('opacity', (d) => (d === r ? 1 : 0.45)).attr('r', (d) => (d === r ? 6.5 : 5));
+        showTip(f, dayTitle(r), [['Visits', fInt(r.visits)], ['EBITDA', accounting(r.ebitda, '$')], ['Labor per visit', FORMATS.price(r.labor_pv)]], x(r.visits), y(r.ebitda));
+      })
+      .on('pointerleave', () => {
+        dots.attr('opacity', 1).attr('r', 5);
+        hideTip(f);
+      });
+  });
+
+  dash.draw('fpabridge', (el) => {
+    const pnl = fpaData('pnl');
+    if (!pnl) return;
+    const s = (name) => pnlLine(pnl, name).season;
+    const revenue = s('Total revenue');
+    const visits = s('Tickets');
+    const steps = [
+      { name: 'Revenue', value: revenue, total: true },
+      { name: 'Cost of goods', value: -(s('Food & beverage COGS') + s('Retail COGS')), detail: 'F&B and retail cost of goods' },
+      { name: 'Labor', value: -s('Labor & benefits'), detail: 'Labor & benefits' },
+      { name: 'Mountain & lifts', value: -(s('Mountain operations') + s('Lift operations')), detail: 'Mountain and lift operations' },
+      { name: 'Other costs', value: -(s('Utilities') + s('Sales & marketing') + s('Card & booking fees') + s('Insurance & property tax') + s('General & administrative')), detail: 'Utilities, marketing, card fees, insurance, G&A' },
+      { name: 'EBITDA', value: s('EBITDA'), total: true },
+    ];
+    let run = 0;
+    steps.forEach((st) => {
+      if (st.total) {
+        st.from = 0;
+        st.to = st.value;
+        run = st.value;
+      } else {
+        st.from = run;
+        run += st.value;
+        st.to = run;
+      }
+    });
+    const bridgeTip = (f, st, event) => {
+      const [px, py] = pointer(f, event);
+      const rows = [['Season', accounting(st.value, '$')], ['Share of revenue', FORMATS.pct1(Math.abs(st.value) / revenue)], ['Per visit', FORMATS.price(Math.abs(st.value) / visits)]];
+      showTip(f, st.detail || st.name, rows, px, py);
+    };
+    if (el.clientWidth < 480) {
+      // Phone width: the same bridge laid on its side, one row per step.
+      const rowH = 34;
+      const f = chartFrame(el, steps.length * rowH + 4, { t: 2, r: 62, b: 2, l: 104 });
+      if (!f) return;
+      const x = d3.scaleLinear([0, revenue], [f.x0, f.x1]);
+      f.svg.append('line').attr('class', 'base').attr('x1', f.x0).attr('x2', f.x0).attr('y1', f.y1).attr('y2', f.y0);
+      const top = (i) => f.y1 + i * rowH + 8;
+      const barH = rowH - 16;
+      steps.forEach((st, i) => {
+        if (i === steps.length - 1) return;
+        f.svg.append('line').attr('x1', x(st.to)).attr('x2', x(st.to)).attr('y1', top(i) + barH).attr('y2', top(i + 1)).attr('stroke', 'var(--line)');
+      });
+      const bars = f.svg.append('g').selectAll('path').data(steps).join('path')
+        .attr('d', (st, i) => {
+          const a = x(Math.min(st.from, st.to));
+          const w = Math.max(2, Math.abs(x(st.to) - x(st.from)));
+          return st.total ? hBar(a, top(i), w, barH) : `M${a},${top(i)}h${w}v${barH}h${-w}Z`;
+        })
+        .attr('fill', (st) => (st.total ? 'var(--mint)' : 'var(--neg)'));
+      steps.forEach((st, i) => {
+        const cy = top(i) + barH / 2;
+        f.svg.append('text').attr('class', 'lbl').attr('x', f.x0 - 10).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end').text(st.name);
+        f.svg.append('text').attr('class', 'val').attr('x', f.w - 2).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end').text(shortMoney(st.value));
+      });
+      f.svg.append('g').selectAll('rect').data(steps).join('rect')
+        .attr('x', 0).attr('width', f.w).attr('y', (st, i) => f.y1 + i * rowH).attr('height', rowH).attr('fill', 'transparent')
+        .on('pointerenter pointermove', (event, st) => {
+          bars.attr('opacity', (b) => (b === st ? 1 : 0.4));
+          bridgeTip(f, st, event);
+        })
+        .on('pointerleave', () => {
+          bars.attr('opacity', 1);
+          hideTip(f);
+        });
+      return;
+    }
+    const f = chartFrame(el, 250, { t: 22, r: 8, b: 30, l: 50 });
+    if (!f) return;
+    const x = d3.scaleBand(steps.map((st) => st.name), [f.x0, f.x1]).paddingInner(0.28).paddingOuter(0.1);
+    const y = d3.scaleLinear([0, revenue * 1.05], [f.y0, f.y1]).nice();
+    yGrid(f, y, shortMoney);
+    baseline(f, y(0));
+    steps.forEach((st, i) => {
+      if (i === steps.length - 1) return;
+      const next = steps[i + 1];
+      f.svg.append('line').attr('x1', x(st.name) + x.bandwidth()).attr('x2', x(next.name)).attr('y1', y(st.to)).attr('y2', y(st.to)).attr('stroke', 'var(--line)');
+    });
+    const bars = f.svg.append('g').selectAll('path').data(steps).join('path')
+      .attr('d', (st) => {
+        const top = y(Math.max(st.from, st.to));
+        const h = Math.max(2, Math.abs(y(st.from) - y(st.to)));
+        return st.total ? vBar(x(st.name), top, x.bandwidth(), h) : `M${x(st.name)},${top}h${x.bandwidth()}v${h}h${-x.bandwidth()}Z`;
+      })
+      .attr('fill', (st) => (st.total ? 'var(--mint)' : 'var(--neg)'));
+    f.svg.append('g').selectAll('text').data(steps).join('text').attr('class', 'val')
+      .attr('x', (st) => x(st.name) + x.bandwidth() / 2).attr('y', (st) => y(Math.max(st.from, st.to)) - 6).attr('text-anchor', 'middle')
+      .text((st) => shortMoney(st.value));
+    const ax = f.svg.append('g').attr('class', 'ax');
+    const narrow = x.bandwidth() < 64;
+    steps.forEach((st) => {
+      const words = narrow ? st.name.split(' ') : [st.name];
+      words.forEach((word, i) => ax.append('text').attr('x', x(st.name) + x.bandwidth() / 2).attr('y', f.y0 + 15 + i * 12).attr('text-anchor', 'middle').text(word));
+    });
+    f.svg.append('g').selectAll('rect').data(steps).join('rect')
+      .attr('x', (st) => x(st.name) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', f.y1).attr('height', f.y0 - f.y1).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (event, st) => {
+        bars.attr('opacity', (b) => (b === st ? 1 : 0.4));
+        bridgeTip(f, st, event);
+      })
+      .on('pointerleave', () => {
+        bars.attr('opacity', 1);
+        hideTip(f);
+      });
+  });
+
+  const FPA_CHARTS = ['fpavisits', 'fpamix', 'fpaperday', 'fparpv', 'fpabridge', 'fpaflow', 'fpalabor', 'fpadept', 'fpaterrain', 'fpalodging'];
+
   const tabs = [...document.querySelectorAll('.mm-tab')];
   const showTab = (tab) => {
     tabs.forEach((t) => {
       t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
       document.getElementById(t.dataset.panel).hidden = t !== tab;
     });
-    document.getElementById('pill-winter').hidden = tab.id === 'tab-golf';
+    document.getElementById('pill-winter').hidden = tab.id === 'tab-golf' || tab.id === 'tab-fpa';
     document.getElementById('pill-golf').hidden = tab.id !== 'tab-golf';
     dash.draw('templine');
+    if (tab.id === 'tab-fpa') FPA_CHARTS.forEach((name) => dash.draw(name));
   };
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => showTab(tab));
